@@ -541,3 +541,27 @@ window.addEventListener('storage', (e) => {
 });
 
 renderCart();
+
+// --- LIVE SEARCH FILTER FOR GAME CATALOG ---
+document.addEventListener('DOMContentLoaded', () => {
+  const searchInput = document.querySelector('.search-box input');
+  const cards = document.querySelectorAll('.catalog-card');
+  const banner = document.querySelector('.catalog-banner');
+
+  if (!searchInput) return;
+
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.toLowerCase().trim();
+
+    cards.forEach(card => {
+      const title = card.querySelector('h3').innerText.toLowerCase();
+      // Show card if title matches search, hide otherwise
+      card.style.display = title.includes(query) ? '' : 'none';
+    });
+
+    // Hides the big featured banner while actively searching so results jump to the top
+    if (banner) {
+      banner.style.display = query === '' ? '' : 'none';
+    }
+  });
+});

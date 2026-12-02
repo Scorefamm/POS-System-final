@@ -2,45 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Game Store POS - Checkout</title>
+  <title>GLHF Game Store - Checkout</title>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    .pay-options {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    .pay-btn {
-      height: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--border-color);
-      background: var(--white);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .pay-btn.selected {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    .cust-id-badge {
-      height: 44px;
-      border-radius: 12px;
-      background: var(--bg-main);
-      border: 1px solid var(--border-color);
-      padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--primary);
-      user-select: none;
-    }
-  </style>
 </head>
 <body>
   <!-- SIDEBAR -->
@@ -49,17 +13,17 @@
       <div class="brand-box">
         <i class="ph ph-game-controller brand-icon"></i>
         <div>
-          <div style="font-weight: 700; font-size: 15px;">Game Store</div>
-          <div style="font-size: 12px; color: #A6A0B2;">POS name here</div>
+          <div style="font-weight: 700; font-size: 15px;">GLHF Game Store</div>
+          <div style="font-size: 12px; color: #A6A0B2;">GGEZ POS</div>
         </div>
       </div>
 
       <div class="nav-label">Workspace</div>
       <ul class="nav-list">
         <li class="nav-item"><a href="index.html"><i class="ph ph-squares-four"></i> Dashboard</a></li>
-        <li class="nav-item active"><a href="game-catalog.html"><i class="ph ph-cube"></i> POS & Catalog</a></li>
+        <li class="nav-item active"><a href="game-catalog.html"><i class="ph ph-cube"></i> POS &amp; Catalog</a></li>
+        <li class="nav-item"><a href="product-listing.html"><i class="ph ph-plus-circle"></i> Product Listing</a></li>
         <li class="nav-item"><a href="sales-history.html"><i class="ph ph-clock-counter-clockwise"></i> Sales history</a></li>
-        <li class="nav-item"><a href="index.html#analytics"><i class="ph ph-chart-bar"></i> Analytics</a></li>
       </ul>
     </div>
   </aside>
@@ -256,7 +220,7 @@
       const custId = formatCustomerId(customerCount + 1);
       const custName = byId('custName').value.trim() || 'Walk-in customer';
 
-      alert(`Order Confirmed!\nCustomer ID: ${custId}\nCustomer Name: ${custName}\nPayment Method: ${selectedPayment}\n\n(Teammate: connect backend POST & receipt printout here)`);
+      alert(`Order Confirmed!\nCustomer ID: ${custId}\nCustomer Name: ${custName}\nPayment Method: ${selectedPayment}\n\n(Connect backend POST & receipt printout here!!)`);
 
       customerCount += 1;
       localStorage.setItem('gamestore-customer-count', customerCount);
