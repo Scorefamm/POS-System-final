@@ -1,0 +1,32 @@
+---
+import "../css/style.css";
+import Sidebar from "../components/Sidebar.astro";
+import Topbar from "../components/Topbar.astro";
+import "@phosphor-icons/web/regular/style.css";
+import { ClientRouter } from "astro:transitions";
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>GLHF Game Store - Dashboard</title>
+        <!-- <script src="https://unpkg.com/@phosphor-icons/web"></script> -->
+        <!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> -->
+        <ClientRouter />
+    </head>
+    <body>
+        <Sidebar />
+        <!-- MAIN CONTENT -->
+        <div class="main-wrapper">
+            <Topbar />
+            <main class="content-area">
+                <slot />
+            </main>
+        </div>
+        <!-- <script src="/js/dashboard.js"></script> -->
+    </body>
+</html>
