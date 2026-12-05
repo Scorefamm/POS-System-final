@@ -1,8 +1,6 @@
 <script>
     let { image, name, sku, platform, price, stock, trailer, originalIndex } =
         $props();
-    let label = $state("label");
-    let badgeClass = $state("badgeClass");
     let status = $derived.by(() => {
         if (stock <= 0) {
             return { label: "Out of stock", badgeClass: "badge-refunded" };

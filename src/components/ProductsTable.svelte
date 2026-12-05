@@ -1,5 +1,18 @@
 <script>
     import ProductsTableItem from "./ProductsTableItem.svelte";
+    async function fetchInventory() {
+        const fetchInventoryResponse = await fetch(
+            import.meta.env.PUBLIC_API_URL + "/inventory",
+        );
+        const InventoryResponse = await fetchInventoryResponse.json();
+        let list = InventoryResponse.map((p, idx) => ({
+            ...p,
+            originalIndex: idx,
+        }));
+
+        return list;
+    }
+    // let promise = $state(fetchInventory());
     let products = [
         {
             name: "Spider-Man 2",
