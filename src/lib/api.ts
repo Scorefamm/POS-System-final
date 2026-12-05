@@ -15,7 +15,7 @@ interface InventoryRecord {
 }
 
 const apiBaseUrl = (
-    import.meta.env.PUBLIC_API_URL || "http://localhost:6767/api"
+    import.meta.env.PUBLIC_API_URL || "http://192.168.0.102:6767/api"
 ).replace(/\/+$/, "");
 
 function isInventoryRecord(value: unknown): value is InventoryRecord {
