@@ -2,16 +2,27 @@ import type { APIRoute } from "astro";
 import { ThermalPrinter, PrinterTypes } from "node-thermal-printer";
 import * as printerDriver from "@thiagoelg/node-printer";
 
-// Required in Astro if your site defaults to static output
 export const prerender = false;
+
+interface OrderItem {
+  name: string;
+  platform: string;
+  price: string | number;
+}
+
+interface ReceiptPayload {
+  name: string;
+  items: OrderItem[];
+}
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const data = await request.json();
+    const data = (await request.json()) as ReceiptPayload;
+    const { name, items } = data;
 
     const printer = new ThermalPrinter({
       type: PrinterTypes.EPSON,
-      interface: "printer:PT-210U", // Must use "interface" with the "printer:" prefix
+      interface: "printer:PT-210U",
       driver: printerDriver,
       width: 32, // 58mm paper width for PT-210U
     });
@@ -29,7 +40,17 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     printer.alignCenter();
-    printer.println(data.text || "Hello from Astro!");
+    printer.println("GLHF Game Store");
+    printer.newLine();
+    printer.println(name);
+    printer.newLine();
+
+    items.forEach((i: OrderItem) => {
+      printer.println(i.name);
+      printer.println(i.platform);
+      printer.println(String(i.price)); // Ensure price is converted to string
+      printer.newLine();
+    });
 
     // Feed extra lines for manual tearing (PT-210U has no auto-cutter)
     printer.newLine();
