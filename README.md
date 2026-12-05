@@ -42,7 +42,7 @@ All commands are run from the root of the project, from a terminal:
 
 The inventory page and POS catalog read products from the server's
 `GET /api/inventory` endpoint. By default, the frontend requests
-`http://localhost:6767/api`. To use another API URL, copy `.env.example` to
+`http://192.168.0.102:6767/api`. To use another API URL, copy `.env.example` to
 `.env` and set `PUBLIC_API_URL` to the server's API base URL.
 
 The current server does not provide sales or order endpoints, so checkout is
